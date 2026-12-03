@@ -1,0 +1,521 @@
+/* ==========================================================================
+   SNPSU NEXUS — Official Academic Design System & Dark/Light Theme
+   Modeled after snpsunexus.vercel.app (Sapthagiri NPS University Official Portal)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* SNPSU Nexus Color Palette (hsl based on 218 45% 8%) */
+  --bg-deep: #0b1120;
+  --bg-card: #131c31;
+  --bg-card-hover: #1a2642;
+  --bg-sidebar: #0f172a;
+  --border-slate: #1e293b;
+  --border-subtle: #334155;
+  
+  --primary-blue: #2563eb;
+  --primary-hover: #1d4ed8;
+  --accent-cyan: #38bdf8;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --accent-purple: #8b5cf6;
+
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --text-dim: #64748b;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-blue: 0 0 25px -5px rgba(37, 99, 235, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-deep);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* SNPSU Top Bar */
+.nexus-topbar {
+  background: rgba(11, 17, 32, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-slate);
+  padding: 0.75rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nexus-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.nexus-logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary-blue), #1e40af);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+}
+
+.nexus-brand-text h1 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  background: linear-gradient(90deg, #ffffff, #93c5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nexus-brand-text p {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Navigation Links */
+.nexus-nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-pill {
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.nav-pill:hover {
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-pill.active {
+  color: #ffffff;
+  background: var(--primary-blue);
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+}
+
+/* User Badges & Action Buttons */
+.nexus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  color: #60a5fa;
+}
+
+.btn-nexus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+  outline: none;
+  text-decoration: none;
+}
+
+.btn-primary-nexus {
+  background: var(--primary-blue);
+  color: #ffffff;
+  box-shadow: 0 2px 12px rgba(37, 99, 235, 0.35);
+}
+
+.btn-primary-nexus:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary-nexus {
+  background: var(--bg-card);
+  border-color: var(--border-slate);
+  color: var(--text-main);
+}
+
+.btn-secondary-nexus:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-subtle);
+}
+
+.btn-emerald-nexus {
+  background: var(--accent-emerald);
+  color: #ffffff;
+}
+
+.btn-emerald-nexus:hover {
+  background: #059669;
+}
+
+/* Main Container */
+.nexus-main {
+  max-width: 1350px;
+  margin: 1.75rem auto;
+  padding: 0 1.5rem;
+}
+
+/* Hero Section (SNPSU Nexus Style) */
+.nexus-hero {
+  text-align: center;
+  padding: 3.5rem 1.5rem 2.5rem;
+  background: radial-gradient(circle at 50% 20%, rgba(37, 99, 235, 0.18), transparent 70%);
+  border-bottom: 1px solid var(--border-slate);
+  margin-bottom: 2.5rem;
+}
+
+.nexus-hero h2 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  background: linear-gradient(180deg, #ffffff 40%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nexus-hero p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  max-width: 760px;
+  margin: 0 auto 2rem;
+}
+
+/* Cards & Surfaces */
+.nexus-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-slate);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  transition: all 0.2s ease;
+  margin-bottom: 1.5rem;
+}
+
+.nexus-card:hover {
+  border-color: rgba(56, 189, 248, 0.3);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
+}
+
+.nexus-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-slate);
+}
+
+.nexus-card-header h3, .nexus-card-header h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Grid Layouts */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Exam Arena Proctored Viewport */
+.exam-arena-container {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  min-height: calc(100vh - 120px);
+}
+
+.exam-viewport-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-slate);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.exam-strip-header {
+  background: rgba(15, 23, 42, 0.8);
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-slate);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.exam-body-scroll {
+  flex: 1;
+  padding: 2rem;
+  overflow-y: auto;
+}
+
+.question-badge-strip {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.75rem;
+}
+
+.badge-unit {
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent-cyan);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.badge-marks {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--accent-emerald);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.badge-neg {
+  background: rgba(244, 63, 94, 0.12);
+  color: var(--accent-rose);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.stem-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.6;
+  margin-bottom: 1.75rem;
+  color: var(--text-main);
+}
+
+/* Option Cards */
+.option-select-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  border: 1px solid var(--border-slate);
+  border-radius: 10px;
+  margin-bottom: 0.9rem;
+  background: rgba(15, 23, 42, 0.4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.option-select-card:hover {
+  background: rgba(30, 41, 59, 0.6);
+  border-color: var(--accent-cyan);
+}
+
+.option-select-card.selected {
+  background: rgba(37, 99, 235, 0.15);
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.3);
+}
+
+.opt-indicator-bubble {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bg-deep);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.option-select-card.selected .opt-indicator-bubble {
+  background: var(--primary-blue);
+  color: #ffffff;
+  border-color: var(--primary-blue);
+}
+
+/* Palette & Timer Sidebar */
+.exam-sidebar-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border-slate);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.timer-hero-box {
+  background: #090e1a;
+  padding: 1.25rem;
+  text-align: center;
+  border-bottom: 1px solid var(--border-slate);
+}
+
+.timer-hero-box .caption {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.25rem;
+}
+
+.timer-hero-box .time-digits {
+  font-family: var(--font-mono);
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+.palette-status-grid {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.6rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.pal-box {
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border-slate);
+  background: var(--bg-deep);
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.pal-box.active {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 1px;
+}
+
+.pal-box.answered {
+  background: var(--accent-emerald);
+  color: #ffffff;
+  border-color: var(--accent-emerald);
+}
+
+.pal-box.flagged {
+  background: var(--accent-purple);
+  color: #ffffff;
+  border-color: var(--accent-purple);
+}
+
+/* Tables */
+.nexus-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.88rem;
+}
+
+.nexus-table th {
+  background: rgba(15, 23, 42, 0.6);
+  color: var(--text-muted);
+  font-weight: 600;
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid var(--border-slate);
+}
+
+.nexus-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-slate);
+}
+
+.nexus-table tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* Modals */
+.nexus-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.nexus-modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.nexus-modal-card {
+  width: 90%;
+  max-width: 520px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 2rem;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+}

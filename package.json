@@ -1,0 +1,11 @@
+{
+  "name": "examnexus-ai",
+  "version": "2.0.0",
+  "description": "EXAMNEXUS AI — Unified Full-Stack Examination & Adaptive Learning Platform",
+  "scripts": {
+    "build": "cd frontend && npm run build",
+    "start": "cd server && node src/server.js",
+    "dev": "cd frontend && npm run build && cd ../server && node src/server.js",
+    "test": "cd server && npm test"
+  }
+}

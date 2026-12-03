@@ -1,0 +1,299 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  FACULTY
+  ADMIN
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+enum ExamMode {
+  SCHEDULED
+  PRACTICE
+}
+
+enum AttemptStatus {
+  IN_PROGRESS
+  SUBMITTED
+  EXPIRED
+}
+
+enum MasteryStatus {
+  STRONG
+  DEVELOPING
+  NEEDS_REVISION
+  CRITICAL_GAP
+  INSUFFICIENT_EVIDENCE
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(STUDENT)
+  name         String
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  studentProfile StudentProfile?
+  facultyProfile FacultyProfile?
+  attempts       ExamAttempt[]
+  results        Result[]
+  masteryRecords MasteryRecord[]
+  studyPlans     StudyPlan[]
+  notifications  Notification[]
+  auditLogs      AuditLog[]
+
+  @@index([role])
+}
+
+model Department {
+  id        String    @id @default(cuid())
+  code      String    @unique
+  name      String
+  subjects  Subject[]
+  createdAt DateTime  @default(now())
+}
+
+model StudentProfile {
+  id               String   @id @default(cuid())
+  userId           String   @unique
+  registerNumber   String   @unique
+  semester         String
+  studyStreak      Int      @default(0)
+  dailyGoalMinutes Int      @default(60)
+  cgpa             Float    @default(0)
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model FacultyProfile {
+  id             String @id @default(cuid())
+  userId         String @unique
+  employeeId     String @unique
+  designation    String
+  specialization String
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Subject {
+  id           String          @id @default(cuid())
+  code         String          @unique
+  name         String
+  departmentId String
+  department   Department      @relation(fields: [departmentId], references: [id])
+  topics       Topic[]
+  materials    StudyMaterial[]
+  questions    Question[]
+  exams        Exam[]
+
+  @@index([departmentId])
+}
+
+model Topic {
+  id             String          @id @default(cuid())
+  name           String
+  subjectId      String
+  subject        Subject         @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  questions      Question[]
+  masteryRecords MasteryRecord[]
+
+  @@index([subjectId])
+}
+
+model StudyMaterial {
+  id        String   @id @default(cuid())
+  title     String
+  chapter   String
+  fileUrl   String?
+  pages     Int      @default(1)
+  subjectId String
+  subject   Subject  @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model Question {
+  id             String           @id @default(cuid())
+  subjectId      String
+  topicId        String
+  stem           String           @db.Text
+  difficulty     String           @default("Medium")
+  bloomLevel     String           @default("Understand")
+  marks          Float            @default(2)
+  negativeMarks  Float            @default(0.5)
+  correctKey     String
+  explanation    String           @db.Text
+  sourceRef      String?
+  qualityScore   Float            @default(0.9)
+  approvalStatus ApprovalStatus   @default(PENDING)
+  subject        Subject          @relation(fields: [subjectId], references: [id])
+  topic          Topic            @relation(fields: [topicId], references: [id])
+  options        QuestionOption[]
+  examQuestions  ExamQuestion[]
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+
+  @@index([subjectId, approvalStatus])
+  @@index([topicId])
+}
+
+model QuestionOption {
+  id         String   @id @default(cuid())
+  questionId String
+  key        String
+  text       String   @db.Text
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([questionId])
+}
+
+model Exam {
+  id              String         @id @default(cuid())
+  title           String
+  mode            ExamMode       @default(SCHEDULED)
+  subjectId       String?
+  durationMinutes Int            @default(45)
+  totalMarks      Float          @default(20)
+  negativeMarking Float          @default(0.25)
+  scheduledAt     DateTime       @default(now())
+  subject         Subject?       @relation(fields: [subjectId], references: [id])
+  examQuestions   ExamQuestion[]
+  attempts        ExamAttempt[]
+  createdAt       DateTime       @default(now())
+}
+
+model ExamQuestion {
+  id         String   @id @default(cuid())
+  examId     String
+  questionId String
+  orderIndex Int      @default(0)
+  exam       Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+  question   Question @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([examId, questionId])
+}
+
+model ExamAttempt {
+  id         String          @id @default(cuid())
+  examId     String
+  studentId  String
+  status     AttemptStatus   @default(IN_PROGRESS)
+  startedAt  DateTime        @default(now())
+  expiresAt  DateTime
+  exam       Exam            @relation(fields: [examId], references: [id])
+  student    User            @relation(fields: [studentId], references: [id])
+  answers    StudentAnswer[]
+  events     ExamEvent[]
+  result     Result?
+
+  @@index([studentId, examId])
+}
+
+model StudentAnswer {
+  id             String      @id @default(cuid())
+  attemptId      String
+  questionId     String
+  selectedKey    String?
+  isMarkedReview Boolean     @default(false)
+  updatedAt      DateTime    @updatedAt
+  attempt        ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@unique([attemptId, questionId])
+}
+
+model Result {
+  id           String      @id @default(cuid())
+  attemptId    String      @unique
+  studentId    String
+  score        Float
+  maxScore     Float
+  percentage   Int
+  correctCount Int
+  wrongCount   Int
+  skippedCount Int
+  submittedAt  DateTime    @default(now())
+  attempt      ExamAttempt @relation(fields: [attemptId], references: [id])
+  student      User        @relation(fields: [studentId], references: [id])
+
+  @@index([studentId])
+}
+
+model MasteryRecord {
+  id         String        @id @default(cuid())
+  studentId  String
+  topicId    String
+  accuracy   Int           @default(0)
+  attempts   Int           @default(0)
+  avgTimeSec Int           @default(0)
+  status     MasteryStatus @default(INSUFFICIENT_EVIDENCE)
+  updatedAt  DateTime      @updatedAt
+  student    User          @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  topic      Topic         @relation(fields: [topicId], references: [id], onDelete: Cascade)
+
+  @@unique([studentId, topicId])
+}
+
+model StudyPlan {
+  id        String          @id @default(cuid())
+  studentId String
+  title     String
+  student   User            @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  tasks     StudyPlanTask[]
+  createdAt DateTime        @default(now())
+}
+
+model StudyPlanTask {
+  id          String    @id @default(cuid())
+  planId      String
+  topic       String
+  durationMin Int       @default(30)
+  priority    String    @default("MEDIUM")
+  completed   Boolean   @default(false)
+  plan        StudyPlan @relation(fields: [planId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String
+  body      String   @db.Text
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead])
+}
+
+model ExamEvent {
+  id         String      @id @default(cuid())
+  attemptId  String
+  eventType  String
+  occurredAt DateTime    @default(now())
+  attempt    ExamAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+
+  @@index([attemptId])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  actor     String
+  action    String
+  detail    String   @db.Text
+  createdAt DateTime @default(now())
+  user      User?    @relation(fields: [actorId], references: [id])
+
+  @@index([createdAt])
+}

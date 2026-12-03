@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SNPSU Nexus | Sapthagiri NPS University — Examination & Learning Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ============================================================
+     LANDING PAGE
+     ============================================================ -->
+<div id="landing-page">
+
+  <!-- NAVBAR -->
+  <nav class="snpsu-nav" id="snpsu-nav">
+    <div class="nav-container">
+      <div class="nav-logo" onclick="scrollToSection('hero-section')">
+        <div class="logo-badge">SN</div>
+        <div class="logo-text">
+          <span class="logo-title">SNPSU Nexus</span>
+          <span class="logo-sub">Sapthagiri NPS University</span>
+        </div>
+      </div>
+
+      <ul class="nav-links">
+        <li><a href="#hero-section" onclick="scrollToSection('hero-section'); return false;">Home</a></li>
+        <li><a href="#departments-section" onclick="scrollToSection('departments-section'); return false;">Departments</a></li>
+        <li><a href="#resources-section" onclick="scrollToSection('resources-section'); return false;">Notes</a></li>
+        <li><a href="#events-section" onclick="scrollToSection('events-section'); return false;">Events</a></li>
+        <li><a href="#iot-section" onclick="scrollToSection('iot-section'); return false;">IoT Prep</a></li>
+        <li><a href="#faculty-section" onclick="scrollToSection('faculty-section'); return false;">Faculty</a></li>
+        <li><a href="#about-section" onclick="scrollToSection('about-section'); return false;">About</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="nav-login-btn" onclick="openAuthModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          Login Portal
+        </button>
+      </div>
+
+      <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile nav -->
+    <div class="mobile-nav" id="mobile-nav">
+      <a href="#" onclick="scrollToSection('hero-section'); toggleMobileNav(); return false;">Home</a>
+      <a href="#" onclick="scrollToSection('departments-section'); toggleMobileNav(); return false;">Departments</a>
+      <a href="#" onclick="scrollToSection('resources-section'); toggleMobileNav(); return false;">Notes</a>
+      <a href="#" onclick="scrollToSection('events-section'); toggleMobileNav(); return false;">Events</a>
+      <a href="#" onclick="scrollToSection('iot-section'); toggleMobileNav(); return false;">IoT Prep</a>
+      <a href="#" onclick="scrollToSection('faculty-section'); toggleMobileNav(); return false;">Faculty</a>
+      <a href="#" onclick="openAuthModal(); toggleMobileNav(); return false;">Login Portal</a>
+    </div>
+  </nav>
+
+  <!-- ===================== HERO ===================== -->
+  <section id="hero-section" class="hero-section">
+    <canvas id="nexus-3d-canvas"></canvas>
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        🏛️ Sapthagiri NPS University · Official Academic Intelligence Platform
+      </div>
+
+      <h1 class="hero-title">
+        Empowering Students<br>
+        <span class="hero-gradient">For Academic Excellence</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Access university notes, previous year papers, smart examinations, topic-level diagnostics,
+        personalized recovery plans and adaptive learning — all in one intelligent ecosystem.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn-hero-primary" onclick="scrollToSection('resources-section')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Explore Notes &amp; Materials
+        </button>
+        <button class="btn-hero-secondary" onclick="openAuthModal()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Enter Exam Arena
+        </button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">2,400+</span>
+          <span class="stat-label">Study Materials</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">850+</span>
+          <span class="stat-label">PYQ Papers</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">12,000+</span>
+          <span class="stat-label">AI Questions</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-number">3,200+</span>
+          <span class="stat-label">Students</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" onclick="scrollToSection('resources-section')">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </section>
+
+  <!-- ===================== RESOURCE CARDS ===================== -->
+  <section id="resources-section" class="section-block">
+    <div class="section-container">
+      <div class="section-label">Academic Resources</div>
+      <h2 class="section-title">Everything You Need to Excel</h2>
+      <p class="section-sub">From lecture notes to past papers — your complete academic toolkit</p>
+
+      <div class="resource-grid">
+        <div class="resource-card" onclick="scrollToSection('departments-section')">
+          <div class="rc-icon" style="background:linear-gradient(135deg,#2563eb22,#38bdf822);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3>Notes &amp; Study Materials</h3>
+          <p>Chapter-wise lecture notes, handwritten PDFs, reference books and curated study guides by subject.</p>
+          <div class="rc-meta"><span class="rc-tag">CSE</span><span class="rc-tag">ECE</span><span class="rc-tag">CIVIL</span><span class="rc-tag">MECH</span></div>
+          <div class="rc-link">Browse Notes <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="resource-card" onclick="scrollToSection('pyq-section')">
+          <div class="rc-icon" style="background:linear-gradient(135deg,#7c3aed22,#a78bfa22);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <h3>Previous Year Questions</h3>
+          <p>Semester-wise PYQs with model answers, exam patterns and trend analysis across all departments.</p>
+          <div class="rc-meta"><span class="rc-tag">2024</span><span class="rc-tag">2023</span><span class="rc-tag">2022</span><span class="rc-tag">+5 yrs</span></div>
+          <div class="rc-link">View PYQs <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="resource-card" onclick="scrollToSection('events-section')">
+          <div class="rc-icon" style="background:linear-gradient(135deg,#059669,22,#34d39922);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </div>
+          <h3>University Events</h3>
+          <p>Stay updated with SNPSU academic calendar, workshops, seminars, hackathons and cultural events.</p>
+          <div class="rc-meta"><span class="rc-tag">Tech Fest</span><span class="rc-tag">Seminars</span><span class="rc-tag">Sports</span></div>
+          <div class="rc-link">View Events <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="resource-card" onclick="scrollToSection('iot-section')">
+          <div class="rc-icon" style="background:linear-gradient(135deg,#d9770622,#fb923c22);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="M4.22 4.22l2.12 2.12"/><path d="M17.66 17.66l2.12 2.12"/><path d="M4.22 19.78l2.12-2.12"/><path d="M17.66 6.34l2.12-2.12"/></svg>
+          </div>
+          <h3>IoT Prep Portal</h3>
+          <p>Dedicated Internet of Things preparation hub with projects, Arduino guides, circuit simulators and practice questions.</p>
+          <div class="rc-meta"><span class="rc-tag">Arduino</span><span class="rc-tag">Raspberry Pi</span><span class="rc-tag">Protocols</span></div>
+          <div class="rc-link">Start Prep <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="resource-card" onclick="openAuthModal()">
+          <div class="rc-icon" style="background:linear-gradient(135deg,#0e749122,#38bdf822);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>Digital Library</h3>
+          <p>Access e-books, research papers, Springer, IEEE, Elsevier and SNPSU institutional repository with 10,000+ resources.</p>
+          <div class="rc-meta"><span class="rc-tag">IEEE</span><span class="rc-tag">Springer</span><span class="rc-tag">Research</span></div>
+          <div class="rc-link">Open Library <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+
+        <div class="resource-card" onclick="openAuthModal()">
+          <div class="rc-icon" style="background:linear-gradient(135deg,#be123c22,#fb718522);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fb7185" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </div>
+          <h3>AI Exam Arena</h3>
+          <p>Proctored examinations with AI-powered adaptive questioning, real-time analytics and intelligent knowledge gap recovery.</p>
+          <div class="rc-meta"><span class="rc-tag">AI-Proctored</span><span class="rc-tag">Adaptive</span><span class="rc-tag">Analytics</span></div>
+          <div class="rc-link">Enter Arena <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DEPARTMENTS ===================== -->
+  <section id="departments-section" class="section-block section-alt">
+    <div class="section-container">
+      <div class="section-label">Academic Structure</div>
+      <h2 class="section-title">Browse by Department</h2>
+      <p class="section-sub">Select your department to access semester-wise notes, PYQs and subject resources</p>
+
+      <div class="dept-grid">
+        <div class="dept-card" onclick="openDeptModal('CSE')">
+          <div class="dept-icon">💻</div>
+          <div class="dept-name">Computer Science &amp; Engineering</div>
+          <div class="dept-code">CSE</div>
+          <div class="dept-meta">8 Semesters · 240+ Subjects · 1,200+ Notes</div>
+          <div class="dept-arrow">→</div>
+        </div>
+        <div class="dept-card" onclick="openDeptModal('ECE')">
+          <div class="dept-icon">📡</div>
+          <div class="dept-name">Electronics &amp; Communication</div>
+          <div class="dept-code">ECE</div>
+          <div class="dept-meta">8 Semesters · 180+ Subjects · 900+ Notes</div>
+          <div class="dept-arrow">→</div>
+        </div>
+        <div class="dept-card" onclick="openDeptModal('CIVIL')">
+          <div class="dept-icon">🏗️</div>
+          <div class="dept-name">Civil Engineering</div>
+          <div class="dept-code">CIVIL</div>
+          <div class="dept-meta">8 Semesters · 160+ Subjects · 750+ Notes</div>
+          <div class="dept-arrow">→</div>
+        </div>
+        <div class="dept-card" onclick="openDeptModal('MECH')">
+          <div class="dept-icon">⚙️</div>
+          <div class="dept-name">Mechanical Engineering</div>
+          <div class="dept-code">MECH</div>
+          <div class="dept-meta">8 Semesters · 170+ Subjects · 820+ Notes</div>
+          <div class="dept-arrow">→</div>
+        </div>
+        <div class="dept-card" onclick="openDeptModal('ISE')">
+          <div class="dept-icon">🔐</div>
+          <div class="dept-name">Information Science &amp; Engineering</div>
+          <div class="dept-code">ISE</div>
+          <div class="dept-meta">8 Semesters · 190+ Subjects · 880+ Notes</div>
+          <div class="dept-arrow">→</div>
+        </div>
+        <div class="dept-card" onclick="openDeptModal('MBA')">
+          <div class="dept-icon">📊</div>
+          <div class="dept-name">Master of Business Administration</div>
+          <div class="dept-code">MBA</div>
+          <div class="dept-meta">4 Semesters · 120+ Subjects · 500+ Notes</div>
+          <div class="dept-arrow">→</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PYQ SECTION ===================== -->
+  <section id="pyq-section" class="section-block">
+    <div class="section-container">
+      <div class="section-label">Question Bank</div>
+      <h2 class="section-title">Previous Year Questions</h2>
+      <p class="section-sub">Comprehensive collection of university exam papers with solutions</p>
+
+      <div class="pyq-grid">
+        <div class="pyq-card">
+          <div class="pyq-year">2024</div>
+          <div class="pyq-dept">CSE — VI Semester</div>
+          <div class="pyq-subject">Machine Learning &amp; Deep Learning</div>
+          <div class="pyq-tags"><span>May 2024</span><span>50 Questions</span><span>3 Hours</span></div>
+          <button class="pyq-btn" onclick="openAuthModal()">Download PDF</button>
+        </div>
+        <div class="pyq-card">
+          <div class="pyq-year">2024</div>
+          <div class="pyq-dept">CSE — IV Semester</div>
+          <div class="pyq-subject">Data Structures &amp; Algorithms</div>
+          <div class="pyq-tags"><span>Dec 2024</span><span>60 Questions</span><span>3 Hours</span></div>
+          <button class="pyq-btn" onclick="openAuthModal()">Download PDF</button>
+        </div>
+        <div class="pyq-card">
+          <div class="pyq-year">2023</div>
+          <div class="pyq-dept">ECE — V Semester</div>
+          <div class="pyq-subject">Digital Signal Processing</div>
+          <div class="pyq-tags"><span>May 2023</span><span>55 Questions</span><span>3 Hours</span></div>
+          <button class="pyq-btn" onclick="openAuthModal()">Download PDF</button>
+        </div>
+        <div class="pyq-card">
+          <div class="pyq-year">2023</div>
+          <div class="pyq-dept">MECH — III Semester</div>
+          <div class="pyq-subject">Thermodynamics</div>
+          <div class="pyq-tags"><span>Dec 2023</span><span>45 Questions</span><span>3 Hours</span></div>
+          <button class="pyq-btn" onclick="openAuthModal()">Download PDF</button>
+        </div>
+        <div class="pyq-card">
+          <div class="pyq-year">2022</div>
+          <div class="pyq-dept">CIVIL — IV Semester</div>
+          <div class="pyq-subject">Structural Analysis</div>
+          <div class="pyq-tags"><span>May 2022</span><span>50 Questions</span><span>3 Hours</span></div>
+          <button class="pyq-btn" onclick="openAuthModal()">Download PDF</button>
+        </div>
+        <div class="pyq-card pyq-view-all" onclick="openAuthModal()">
+          <div class="pyq-va-icon">📚</div>
+          <div class="pyq-va-text">View All 850+ Papers</div>
+          <div class="pyq-va-sub">Filtered by dept, year &amp; semester</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EVENTS ===================== -->
+  <section id="events-section" class="section-block section-alt">
+    <div class="section-container">
+      <div class="section-label">Campus Life</div>
+      <h2 class="section-title">Nexus Events</h2>
+      <p class="section-sub">SNPSU academic, technical and cultural events happening this semester</p>
+
+      <div class="events-grid">
+        <div class="event-card event-featured">
+          <div class="event-banner" style="background:linear-gradient(135deg,#1e3a8a,#2563eb);">
+            <div class="event-type-badge">🏆 Technical Fest</div>
+            <div class="event-date-badge">JAN 15–17, 2026</div>
+          </div>
+          <div class="event-body">
+            <h3>TechNexus 2026</h3>
+            <p>Annual university-level technical symposium featuring hackathons, paper presentations, IoT showcase, robotics competition and industry guest lectures.</p>
+            <div class="event-meta">
+              <span>📍 Main Auditorium, SNPSU</span>
+              <span>👥 500+ Expected</span>
+            </div>
+            <button class="event-btn" onclick="openAuthModal()">Register Now</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-banner" style="background:linear-gradient(135deg,#1e1b4b,#4338ca);">
+            <div class="event-type-badge">🤖 Workshop</div>
+            <div class="event-date-badge">DEC 20, 2025</div>
+          </div>
+          <div class="event-body">
+            <h3>AI &amp; Machine Learning Bootcamp</h3>
+            <p>3-day intensive workshop covering neural networks, NLP, computer vision, and hands-on project development with Python and TensorFlow.</p>
+            <div class="event-meta"><span>📍 CS Lab Block</span><span>👥 80 Seats</span></div>
+            <button class="event-btn" onclick="openAuthModal()">Register</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-banner" style="background:linear-gradient(135deg,#064e3b,#059669);">
+            <div class="event-type-badge">🌱 Hackathon</div>
+            <div class="event-date-badge">JAN 5, 2026</div>
+          </div>
+          <div class="event-body">
+            <h3>GreenTech Hackathon</h3>
+            <p>24-hour hackathon focused on sustainable technology solutions. Build apps addressing climate, energy and agriculture challenges.</p>
+            <div class="event-meta"><span>📍 Innovation Hub</span><span>👥 Teams of 4</span></div>
+            <button class="event-btn" onclick="openAuthModal()">Join Teams</button>
+          </div>
+        </div>
+
+        <div class="event-card">
+          <div class="event-banner" style="background:linear-gradient(135deg,#4a1942,#a21caf);">
+            <div class="event-type-badge">🎭 Cultural</div>
+            <div class="event-date-badge">FEB 10, 2026</div>
+          </div>
+          <div class="event-body">
+            <h3>Nexus Cultural Fest</h3>
+            <p>Annual cultural extravaganza with music, dance, drama and fine arts competitions. Inter-college participation welcome.</p>
+            <div class="event-meta"><span>📍 Open Amphitheatre</span><span>👥 1000+ Expected</span></div>
+            <button class="event-btn" onclick="openAuthModal()">View Schedule</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== IOT PREP ===================== -->
+  <section id="iot-section" class="section-block">
+    <div class="section-container">
+      <div class="section-label">Technology Preparation</div>
+      <h2 class="section-title">Nexus IoT Preparation Portal</h2>
+      <p class="section-sub">Master the Internet of Things from fundamentals to advanced embedded systems</p>
+
+      <div class="iot-layout">
+        <div class="iot-modules">
+          <div class="iot-module-card active-module">
+            <div class="iot-m-icon">🔌</div>
+            <div class="iot-m-content">
+              <h4>Embedded Systems Fundamentals</h4>
+              <p>Microcontrollers, interrupts, timers, ADC/DAC, PWM, UART, I2C, SPI protocols</p>
+              <div class="iot-m-tags"><span>12 Modules</span><span>Arduino</span><span>ESP32</span></div>
+            </div>
+            <div class="iot-m-progress"><div class="progress-ring" style="--pct:68%"></div></div>
+          </div>
+
+          <div class="iot-module-card">
+            <div class="iot-m-icon">🌐</div>
+            <div class="iot-m-content">
+              <h4>Networking &amp; Communication Protocols</h4>
+              <p>MQTT, CoAP, HTTP/REST, WebSockets, LoRaWAN, Zigbee, Bluetooth LE</p>
+              <div class="iot-m-tags"><span>8 Modules</span><span>MQTT</span><span>LoRa</span></div>
+            </div>
+          </div>
+
+          <div class="iot-module-card">
+            <div class="iot-m-icon">☁️</div>
+            <div class="iot-m-content">
+              <h4>Cloud Platforms &amp; Data Processing</h4>
+              <p>AWS IoT Core, Google Cloud IoT, Azure IoT Hub, Node-RED, InfluxDB time-series</p>
+              <div class="iot-m-tags"><span>10 Modules</span><span>AWS</span><span>GCP</span></div>
+            </div>
+          </div>
+
+          <div class="iot-module-card">
+            <div class="iot-m-icon">🔒</div>
+            <div class="iot-m-content">
+              <h4>IoT Security</h4>
+              <p>Device authentication, TLS/DTLS, firmware security, secure OTA updates</p>
+              <div class="iot-m-tags"><span>6 Modules</span><span>TLS</span><span>PKI</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="iot-side">
+          <div class="iot-stats-card">
+            <h4>Your Prep Progress</h4>
+            <div class="iot-stat-row"><span>Modules Completed</span><strong>8 / 36</strong></div>
+            <div class="iot-stat-row"><span>Practice Tests Done</span><strong>12</strong></div>
+            <div class="iot-stat-row"><span>Projects Built</span><strong>3</strong></div>
+            <div class="iot-stat-row"><span>Avg Score</span><strong style="color:#22c55e">74%</strong></div>
+            <button class="btn-iot-start" onclick="openAuthModal()">Continue Learning →</button>
+          </div>
+
+          <div class="iot-quick-links">
+            <div class="iq-title">Quick Resources</div>
+            <div class="iq-link" onclick="openAuthModal()">📐 Circuit Simulator</div>
+            <div class="iq-link" onclick="openAuthModal()">📝 Exam Practice — IoT</div>
+            <div class="iq-link" onclick="openAuthModal()">🎥 Video Lectures</div>
+            <div class="iq-link" onclick="openAuthModal()">🛒 Components Guide</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FACULTY ===================== -->
+  <section id="faculty-section" class="section-block section-alt">
+    <div class="section-container">
+      <div class="section-label">Academic Team</div>
+      <h2 class="section-title">Expert Faculty Members</h2>
+      <p class="section-sub">Meet the distinguished educators shaping the next generation of engineers at SNPSU</p>
+
+      <div class="faculty-grid">
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#1e40af,#38bdf8);">PJ</div>
+          <div class="faculty-info">
+            <div class="faculty-name">Dr. Preetham Jain M</div>
+            <div class="faculty-dept">Head of Department — CSE</div>
+            <div class="faculty-qual">Ph.D Computer Science · IISc Bangalore</div>
+            <div class="faculty-tags"><span>AI/ML</span><span>Cloud</span><span>Research</span></div>
+            <div class="faculty-contact" onclick="openAuthModal()">View Profile →</div>
+          </div>
+        </div>
+
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#4338ca,#a78bfa);">PK</div>
+          <div class="faculty-info">
+            <div class="faculty-name">Prof. Purushotham K</div>
+            <div class="faculty-dept">Associate Professor — CSE</div>
+            <div class="faculty-qual">M.Tech · NITK Surathkal</div>
+            <div class="faculty-tags"><span>Networks</span><span>IoT</span><span>Embedded</span></div>
+            <div class="faculty-contact" onclick="openAuthModal()">View Profile →</div>
+          </div>
+        </div>
+
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#065f46,#34d399);">RS</div>
+          <div class="faculty-info">
+            <div class="faculty-name">Dr. Ramya Suresh</div>
+            <div class="faculty-dept">Assistant Professor — ECE</div>
+            <div class="faculty-qual">Ph.D Electronics · VTU</div>
+            <div class="faculty-tags"><span>VLSI</span><span>Signal Proc</span><span>FPGA</span></div>
+            <div class="faculty-contact" onclick="openAuthModal()">View Profile →</div>
+          </div>
+        </div>
+
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#7c2d12,#fb923c);">AK</div>
+          <div class="faculty-info">
+            <div class="faculty-name">Prof. Arvind Kumar</div>
+            <div class="faculty-dept">Senior Lecturer — MECH</div>
+            <div class="faculty-qual">M.E Thermal · BIT Mesra</div>
+            <div class="faculty-tags"><span>Thermodynamics</span><span>CAD</span><span>FEA</span></div>
+            <div class="faculty-contact" onclick="openAuthModal()">View Profile →</div>
+          </div>
+        </div>
+
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#4a1d96,#c084fc);">MS</div>
+          <div class="faculty-info">
+            <div class="faculty-name">Dr. Meena Sharma</div>
+            <div class="faculty-dept">Professor — CIVIL</div>
+            <div class="faculty-qual">Ph.D Structural Eng · IIT Delhi</div>
+            <div class="faculty-tags"><span>Structures</span><span>Concrete</span><span>GIS</span></div>
+            <div class="faculty-contact" onclick="openAuthModal()">View Profile →</div>
+          </div>
+        </div>
+
+        <div class="faculty-card">
+          <div class="faculty-avatar" style="background:linear-gradient(135deg,#0f172a,#38bdf8);">NK</div>
+          <div class="faculty-info">
+            <div class="faculty-name">Mr. Naveen Kumar B</div>
+            <div class="faculty-dept">Assistant Professor — ISE</div>
+            <div class="faculty-qual">M.Tech CSE · PESIT Bangalore</div>
+            <div class="faculty-tags"><span>Cybersecurity</span><span>OS</span><span>Linux</span></div>
+            <div class="faculty-contact" onclick="openAuthModal()">View Profile →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT / TEAM ===================== -->
+  <section id="about-section" class="section-block">
+    <div class="section-container">
+      <div class="section-label">About the Platform</div>
+      <h2 class="section-title">Meet Our Team</h2>
+      <p class="section-sub">The student engineers who built SNPSU Nexus to serve every Sapthagiri student</p>
+
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar-wrap">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#1e3a8a,#60a5fa);">PJ</div>
+            <div class="team-status-dot"></div>
+          </div>
+          <div class="team-name">Preetham Jain M</div>
+          <div class="team-role">Principal Architect &amp; Full-Stack Developer</div>
+          <p class="team-bio">Designed the platform architecture, built the examination engine, AI intelligence layer and deployed the full Vercel serverless infrastructure.</p>
+          <div class="team-skills"><span>React</span><span>Node.js</span><span>Python</span><span>AI/ML</span></div>
+          <div class="team-links">
+            <div class="team-link" onclick="openAuthModal()">GitHub ↗</div>
+            <div class="team-link" onclick="openAuthModal()">LinkedIn ↗</div>
+          </div>
+        </div>
+
+        <div class="team-card">
+          <div class="team-avatar-wrap">
+            <div class="team-avatar" style="background:linear-gradient(135deg,#4338ca,#818cf8);">PK</div>
+            <div class="team-status-dot"></div>
+          </div>
+          <div class="team-name">Purushotham K</div>
+          <div class="team-role">UI/UX Designer &amp; Frontend Developer</div>
+          <p class="team-bio">Created the design system, user experience flows, responsive layouts and 3D canvas interactions that make SNPSU Nexus feel alive.</p>
+          <div class="team-skills"><span>Figma</span><span>CSS</span><span>Three.js</span><span>Motion</span></div>
+          <div class="team-links">
+            <div class="team-link" onclick="openAuthModal()">GitHub ↗</div>
+            <div class="team-link" onclick="openAuthModal()">LinkedIn ↗</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Feature Highlight -->
+      <div class="ai-feature-banner">
+        <div class="ai-banner-left">
+          <div class="ai-banner-icon">🧠</div>
+          <div>
+            <h3>EXAMNEXUS AI Intelligence Engine</h3>
+            <p>Syllabus-grounded question generation · Knowledge gap diagnostics · Adaptive learning · Personalized recovery plans · Misconception detection · Study planner</p>
+          </div>
+        </div>
+        <button class="ai-banner-btn" onclick="openAuthModal()">Access AI Portal →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="snpsu-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <div class="logo-badge small">SN</div>
+        <div>
+          <div class="footer-title">SNPSU Nexus</div>
+          <div class="footer-sub">Sapthagiri NPS University</div>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="fc-title">Platform</div>
+          <div class="fc-link" onclick="scrollToSection('resources-section')">Notes &amp; Materials</div>
+          <div class="fc-link" onclick="scrollToSection('pyq-section')">Previous Year Papers</div>
+          <div class="fc-link" onclick="openAuthModal()">AI Exam Arena</div>
+          <div class="fc-link" onclick="scrollToSection('iot-section')">IoT Prep Portal</div>
+        </div>
+        <div class="footer-col">
+          <div class="fc-title">Academic</div>
+          <div class="fc-link" onclick="scrollToSection('departments-section')">Departments</div>
+          <div class="fc-link" onclick="scrollToSection('faculty-section')">Faculty</div>
+          <div class="fc-link" onclick="scrollToSection('events-section')">Events</div>
+          <div class="fc-link" onclick="openAuthModal()">Digital Library</div>
+        </div>
+        <div class="footer-col">
+          <div class="fc-title">Portals</div>
+          <div class="fc-link" onclick="openAuthModal()">Student Login</div>
+          <div class="fc-link" onclick="openAuthModal()">Faculty Studio</div>
+          <div class="fc-link" onclick="openAuthModal()">Admin Governance</div>
+          <div class="fc-link" onclick="scrollToSection('about-section')">About Team</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 SNPSU Nexus · Sapthagiri NPS University · Built with ❤️ by Preetham Jain M &amp; Purushotham K</span>
+      <span>Powered by EXAMNEXUS AI Intelligence Engine</span>
+    </div>
+  </footer>
+</div><!-- end #landing-page -->
+
+<!-- ============================================================
+     AUTH MODAL
+     ============================================================ -->
+<div id="auth-modal-overlay" class="modal-overlay" onclick="closeAuthModal()">
+  <div class="auth-modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeAuthModal()">✕</button>
+    <div class="auth-modal-logo">
+      <div class="logo-badge">SN</div>
+      <div>
+        <div style="font-weight:700;font-size:1.1rem;">SNPSU Nexus</div>
+        <div style="font-size:0.75rem;color:var(--text-muted);">Secure Portal Access</div>
+      </div>
+    </div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="login-tab" onclick="switchAuthTab('login')">Login</button>
+      <button class="auth-tab" id="register-tab" onclick="switchAuthTab('register')">Register</button>
+    </div>
+
+    <div id="login-form-section">
+      <div class="auth-quick-select">
+        <div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:0.5rem;">Quick Demo Access:</div>
+        <div class="persona-quick-btns">
+          <button onclick="quickLogin('student')">👨‍🎓 Student</button>
+          <button onclick="quickLogin('faculty')">👨‍🏫 Faculty</button>
+          <button onclick="quickLogin('admin')">🔑 Admin</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="login-email" placeholder="your@snpsu.edu.in">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password">
+      </div>
+      <div id="auth-error" class="auth-error" style="display:none;"></div>
+      <button class="auth-submit-btn" onclick="handleLogin()">
+        <span id="login-btn-text">Login to Portal</span>
+      </button>
+      <div class="auth-footer-note">Demo: student@examnexus.ai / Student@2026</div>
+    </div>
+
+    <div id="register-form-section" style="display:none;">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your full name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="reg-email" placeholder="your@snpsu.edu.in">
+      </div>
+      <div class="form-group">
+        <label>Register Number / Employee ID</label>
+        <input type="text" id="reg-roll" placeholder="e.g. SNPSU2024CS001">
+      </div>
+      <div class="form-group">
+        <label>Role</label>
+        <select id="reg-role">
+          <option value="student">Student</option>
+          <option value="faculty">Faculty</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="reg-password" placeholder="Minimum 8 characters">
+      </div>
+      <button class="auth-submit-btn" onclick="handleRegister()">Create Account</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     DEPARTMENT MODAL
+     ============================================================ -->
+<div id="dept-modal-overlay" class="modal-overlay" onclick="closeDeptModal()">
+  <div class="dept-modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeDeptModal()">✕</button>
+    <div id="dept-modal-content"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     PORTAL VIEWS (shown after login)
+     ============================================================ -->
+<div id="portal-wrapper" style="display:none;">
+
+  <!-- TOP BAR (portal) -->
+  <header class="portal-topbar">
+    <div class="portal-brand" onclick="backToLanding()">
+      <div class="logo-badge small">SN</div>
+      <div class="portal-brand-text">
+        <span>SNPSU Nexus</span>
+        <span class="portal-brand-sub">Examination Intelligence Platform</span>
+      </div>
+    </div>
+
+    <nav class="portal-nav-tabs">
+      <button class="ptab active" id="ptab-student" onclick="switchPortal('student')">👨‍🎓 Student</button>
+      <button class="ptab" id="ptab-faculty" onclick="switchPortal('faculty')">👨‍🏫 Faculty</button>
+      <button class="ptab" id="ptab-admin" onclick="switchPortal('admin')">🔑 Admin</button>
+    </nav>
+
+    <div class="portal-user-bar">
+      <div class="puser-badge">
+        <span class="puser-dot"></span>
+        <span id="portal-user-label">Alex Chen</span>
+      </div>
+      <button class="puser-logout" onclick="backToLanding()">← Exit Portal</button>
+    </div>
+  </header>
+
+  <!-- ---- STUDENT PORTAL ---- -->
+  <main id="student-portal" class="portal-main">
+    <div class="portal-container">
+
+      <!-- Student Hero -->
+      <section class="portal-hero-strip">
+        <div class="phs-left">
+          <div class="phs-welcome">Welcome back,</div>
+          <div class="phs-name" id="student-portal-name">Alex Chen</div>
+          <div class="phs-meta" id="student-portal-meta">CSE · VI Semester · SNPSU2024CS047</div>
+        </div>
+        <div class="phs-stats">
+          <div class="phs-stat"><div class="phs-num" id="st-avg-score">78%</div><div class="phs-label">Avg Score</div></div>
+          <div class="phs-stat"><div class="phs-num" id="st-exams-done">12</div><div class="phs-label">Exams Done</div></div>
+          <div class="phs-stat"><div class="phs-num" id="st-streak">🔥 7</div><div class="phs-label">Day Streak</div></div>
+          <div class="phs-stat"><div class="phs-num" id="st-rank">📊 #14</div><div class="phs-label">Class Rank</div></div>
+        </div>
+      </section>
+
+      <!-- Dashboard Grid -->
+      <div class="student-dash-grid">
+
+        <!-- Upcoming Exams -->
+        <div class="dash-card">
+          <div class="dash-card-hdr">
+            <h4>📋 Upcoming Examinations</h4>
+            <span class="dash-badge" id="upcoming-exam-count">2 Scheduled</span>
+          </div>
+          <div id="upcoming-exams-list" class="exam-list"></div>
+        </div>
+
+        <!-- Mastery Matrix -->
+        <div class="dash-card">
+          <div class="dash-card-hdr">
+            <h4>🧠 Concept Mastery Matrix</h4>
+            <button class="dash-mini-btn" onclick="generateDiagnosticRecovery()">Refresh</button>
+          </div>
+          <div id="mastery-heatmap" class="mastery-grid"></div>
+        </div>
+
+        <!-- Knowledge Gap Report -->
+        <div class="dash-card full-width">
+          <div class="dash-card-hdr">
+            <h4>⚠️ Knowledge Gap Analysis</h4>
+            <button class="dash-mini-btn" onclick="generateDiagnosticRecovery()">⚡ Generate Recovery Plan</button>
+          </div>
+          <div id="gap-analysis-panel" class="gap-panel"></div>
+        </div>
+
+        <!-- Study Plan -->
+        <div class="dash-card">
+          <div class="dash-card-hdr">
+            <h4>📅 Personalized Study Plan</h4>
+            <span id="study-plan-date" class="dash-badge">This Week</span>
+          </div>
+          <div id="study-plan-content" class="study-plan-list"></div>
+        </div>
+
+        <!-- Performance Charts -->
+        <div class="dash-card">
+          <div class="dash-card-hdr">
+            <h4>📈 Performance Trend</h4>
+          </div>
+          <div id="perf-chart-container" class="perf-chart"></div>
+        </div>
+
+        <!-- Recent Results -->
+        <div class="dash-card full-width">
+          <div class="dash-card-hdr">
+            <h4>📊 Examination History</h4>
+            <button class="dash-mini-btn" onclick="showResultsDetail()">View Full Report</button>
+          </div>
+          <div id="exam-history-table"></div>
+        </div>
+
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="student-actions">
+        <button class="sa-btn sa-primary" onclick="launchFirstExam()">▶ Enter Live Examination Arena</button>
+        <button class="sa-btn sa-secondary" onclick="startAdaptivePractice()">⚡ Adaptive Practice Session</button>
+        <button class="sa-btn sa-secondary" onclick="generateDiagnosticRecovery()">🩺 Generate Recovery Plan</button>
+        <button class="sa-btn sa-secondary" onclick="showResultsDetail()">📄 Download Result Report</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ---- EXAM ARENA ---- -->
+  <main id="exam-arena-portal" class="portal-main" style="display:none;">
+    <div class="exam-arena-wrapper">
+
+      <!-- Exam Header -->
+      <div class="exam-topbar">
+        <div class="exam-title-block">
+          <div class="exam-title" id="arena-exam-title">Machine Learning Fundamentals</div>
+          <div class="exam-meta-line" id="arena-exam-meta">60 Minutes · 30 Questions · 100 Marks</div>
+        </div>
+        <div class="exam-timer-block">
+          <div class="timer-label">Time Remaining</div>
+          <div class="exam-timer" id="arena-timer">59:47</div>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+
+        <!-- Question Panel -->
+        <div class="question-main-panel">
+          <div class="q-num-bar">
+            <span id="q-current-num">Question 1</span> / <span id="q-total-count">30</span>
+            <span class="q-difficulty-tag" id="q-difficulty-tag">Medium</span>
+          </div>
+
+          <div class="question-text" id="arena-question-text">Loading question...</div>
+
+          <div id="arena-options" class="options-container"></div>
+
+          <div class="exam-nav-row">
+            <button class="exam-btn exam-prev" id="btn-prev-q" onclick="examNavPrev()">← Previous</button>
+            <div class="exam-action-btns">
+              <button class="exam-btn exam-mark" onclick="markForReview()">🔖 Mark for Review</button>
+              <button class="exam-btn exam-clear" onclick="clearResponse()">✕ Clear</button>
+            </div>
+            <button class="exam-btn exam-next" onclick="examNavNext()">Save &amp; Next →</button>
+          </div>
+        </div>
+
+        <!-- Question Palette -->
+        <div class="question-palette">
+          <div class="palette-title">Question Palette</div>
+          <div class="palette-legend">
+            <span class="pl-dot pl-answered"></span>Answered
+            <span class="pl-dot pl-marked"></span>Review
+            <span class="pl-dot pl-unanswered"></span>Not Visited
+          </div>
+          <div id="q-palette-grid" class="palette-grid"></div>
+
+          <div class="palette-submit-wrap">
+            <div class="submit-summary" id="palette-summary">0 Answered · 0 Marked</div>
+            <button class="exam-submit-btn" onclick="submitExam()">Submit Examination</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ---- RESULTS ---- -->
+  <main id="results-portal" class="portal-main" style="display:none;">
+    <div class="portal-container">
+      <div class="results-wrapper">
+        <div class="result-hero">
+          <div class="result-score-ring">
+            <svg viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="50" stroke="#1e293b" stroke-width="10" fill="none"/>
+              <circle id="result-ring-circle" cx="60" cy="60" r="50" stroke="#38bdf8" stroke-width="10" fill="none"
+                stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314"
+                transform="rotate(-90 60 60)"/>
+            </svg>
+            <div class="result-score-center">
+              <span id="result-score-pct">0%</span>
+              <span>Score</span>
+            </div>
+          </div>
+          <div class="result-summary">
+            <h2 id="result-exam-name">Examination Result</h2>
+            <div class="result-stats-row">
+              <div class="rs-stat"><div id="rs-marks">0/100</div><div>Marks</div></div>
+              <div class="rs-stat"><div id="rs-correct">0</div><div>Correct</div></div>
+              <div class="rs-stat"><div id="rs-wrong">0</div><div>Wrong</div></div>
+              <div class="rs-stat"><div id="rs-unattempted">0</div><div>Skipped</div></div>
+              <div class="rs-stat"><div id="rs-time">--:--</div><div>Time Taken</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-analysis-grid">
+          <div class="ra-card">
+            <h4>Topic-wise Performance</h4>
+            <div id="topic-perf-bars"></div>
+          </div>
+          <div class="ra-card">
+            <h4>Difficulty Analysis</h4>
+            <div id="diff-analysis"></div>
+          </div>
+          <div class="ra-card full-width">
+            <h4>🧠 AI Knowledge Gap Report &amp; Recovery Plan</h4>
+            <div id="result-recovery-plan"></div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="sa-btn sa-primary" onclick="switchPortal('student')">← Back to Dashboard</button>
+          <button class="sa-btn sa-secondary" onclick="startAdaptivePractice()">⚡ Practice Weak Topics</button>
+          <button class="sa-btn sa-secondary" onclick="downloadReport()">📄 Download Report</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ---- FACULTY PORTAL ---- -->
+  <main id="faculty-portal" class="portal-main" style="display:none;">
+    <div class="portal-container">
+      <section class="portal-hero-strip" style="background:linear-gradient(135deg,#1e1b4b 0%,#0f172a 100%);">
+        <div class="phs-left">
+          <div class="phs-welcome">Faculty Studio</div>
+          <div class="phs-name" id="faculty-portal-name">Dr. Preetham Jain M</div>
+          <div class="phs-meta">Head of Department · Computer Science &amp; Engineering</div>
+        </div>
+        <div class="phs-stats">
+          <div class="phs-stat"><div class="phs-num" id="f-questions">248</div><div class="phs-label">Questions</div></div>
+          <div class="phs-stat"><div class="phs-num" id="f-exams">18</div><div class="phs-label">Exams</div></div>
+          <div class="phs-stat"><div class="phs-num" id="f-students">142</div><div class="phs-label">Students</div></div>
+          <div class="phs-stat"><div class="phs-num" id="f-avg">74%</div><div class="phs-label">Class Avg</div></div>
+        </div>
+      </section>
+
+      <div class="faculty-dash-grid">
+
+        <!-- AI Question Generator -->
+        <div class="dash-card full-width">
+          <div class="dash-card-hdr">
+            <h4>🤖 AI Question Generator</h4>
+            <span class="dash-badge">Syllabus-Grounded</span>
+          </div>
+          <div class="ai-gen-panel">
+            <div class="ai-gen-row">
+              <div class="form-group-inline">
+                <label>Subject</label>
+                <select id="ai-gen-subject">
+                  <option>Machine Learning</option>
+                  <option>Data Structures</option>
+                  <option>Computer Networks</option>
+                  <option>DBMS</option>
+                  <option>Operating Systems</option>
+                </select>
+              </div>
+              <div class="form-group-inline">
+                <label>Topic</label>
+                <input type="text" id="ai-gen-topic" placeholder="e.g. Neural Networks">
+              </div>
+              <div class="form-group-inline">
+                <label>Difficulty</label>
+                <select id="ai-gen-difficulty">
+                  <option>Easy</option>
+                  <option selected>Medium</option>
+                  <option>Hard</option>
+                </select>
+              </div>
+              <div class="form-group-inline">
+                <label>Count</label>
+                <select id="ai-gen-count">
+                  <option>5</option>
+                  <option>10</option>
+                  <option>20</option>
+                </select>
+              </div>
+              <button class="btn-ai-gen" onclick="triggerAIGeneration()">⚡ Generate Questions</button>
+            </div>
+            <div class="upload-row">
+              <label>📄 Upload Study Material (PDF):</label>
+              <input type="file" id="ai-upload-pdf" accept=".pdf,.txt,.docx">
+              <button class="btn-ai-gen" onclick="generateFromPDF()">Generate from PDF</button>
+            </div>
+            <div id="ai-gen-results" class="ai-gen-results"></div>
+          </div>
+        </div>
+
+        <!-- Question Bank -->
+        <div class="dash-card">
+          <div class="dash-card-hdr">
+            <h4>📚 Question Bank</h4>
+            <button class="dash-mini-btn" onclick="addManualQuestion()">+ Add Question</button>
+          </div>
+          <div id="question-bank-list" class="qbank-list"></div>
+        </div>
+
+        <!-- Create Examination -->
+        <div class="dash-card">
+          <div class="dash-card-hdr">
+            <h4>📝 Create Examination</h4>
+          </div>
+          <div class="create-exam-form">
+            <div class="form-group"><label>Exam Title</label><input type="text" id="new-exam-title" placeholder="e.g. Mid-Semester Exam 2026"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Duration (mins)</label><input type="number" id="new-exam-duration" value="60"></div>
+              <div class="form-group"><label>Total Marks</label><input type="number" id="new-exam-marks" value="100"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Questions</label><input type="number" id="new-exam-qcount" value="30"></div>
+              <div class="form-group"><label>Negative Marking</label><select id="new-exam-neg"><option value="0">None</option><option value="0.25">-0.25</option><option value="0.5">-0.5</option><option value="1">-1</option></select></div>
+            </div>
+            <div class="form-group"><label>Schedule Date &amp; Time</label><input type="datetime-local" id="new-exam-date"></div>
+            <button class="btn-ai-gen" style="width:100%;" onclick="createExamination()">Create Examination</button>
+          </div>
+        </div>
+
+        <!-- Class Analytics -->
+        <div class="dash-card full-width">
+          <div class="dash-card-hdr">
+            <h4>📊 Class Performance Analytics</h4>
+          </div>
+          <div id="class-analytics-panel" class="class-analytics"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ---- ADMIN PORTAL ---- -->
+  <main id="admin-portal" class="portal-main" style="display:none;">
+    <div class="portal-container">
+      <section class="portal-hero-strip" style="background:linear-gradient(135deg,#0c1a2e 0%,#0f172a 100%); border-left:4px solid #f59e0b;">
+        <div class="phs-left">
+          <div class="phs-welcome">Administration Governance</div>
+          <div class="phs-name">SNPSU Nexus Control Center</div>
+          <div class="phs-meta">Sapthagiri NPS University · Academic Year 2025-26</div>
+        </div>
+        <div class="phs-stats">
+          <div class="phs-stat"><div class="phs-num" id="adm-students">3,247</div><div class="phs-label">Students</div></div>
+          <div class="phs-stat"><div class="phs-num" id="adm-faculty">184</div><div class="phs-label">Faculty</div></div>
+          <div class="phs-stat"><div class="phs-num" id="adm-active-exams">7</div><div class="phs-label">Active Exams</div></div>
+          <div class="phs-stat"><div class="phs-num" id="adm-ai-status" style="color:#22c55e;">● Online</div><div class="phs-label">AI Engine</div></div>
+        </div>
+      </section>
+
+      <div class="admin-dash-grid">
+
+        <!-- System Health -->
+        <div class="dash-card">
+          <div class="dash-card-hdr"><h4>🖥️ System Health</h4><span id="sys-status-badge" class="dash-badge" style="background:#22c55e22;color:#22c55e;">All Systems Operational</span></div>
+          <div id="system-health-panel" class="sys-health"></div>
+        </div>
+
+        <!-- User Management -->
+        <div class="dash-card">
+          <div class="dash-card-hdr"><h4>👥 User Management</h4><button class="dash-mini-btn" onclick="adminAddUser()">+ Add User</button></div>
+          <div id="user-mgmt-panel"></div>
+        </div>
+
+        <!-- Exam Overview -->
+        <div class="dash-card full-width">
+          <div class="dash-card-hdr"><h4>📋 Platform Examination Overview</h4></div>
+          <div id="exam-overview-panel"></div>
+        </div>
+
+        <!-- Audit Logs -->
+        <div class="dash-card full-width">
+          <div class="dash-card-hdr"><h4>🔍 Audit &amp; Security Logs</h4><button class="dash-mini-btn" onclick="exportAuditLogs()">Export CSV</button></div>
+          <div id="audit-logs-panel" class="audit-panel"></div>
+        </div>
+
+        <!-- Platform Analytics -->
+        <div class="dash-card">
+          <div class="dash-card-hdr"><h4>📈 Platform Usage Analytics</h4></div>
+          <div id="platform-analytics-panel"></div>
+        </div>
+
+        <!-- AI Service Monitor -->
+        <div class="dash-card">
+          <div class="dash-card-hdr"><h4>🤖 AI Service Monitor</h4></div>
+          <div id="ai-service-panel"></div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+</div><!-- end #portal-wrapper -->
+
+<!-- Scripts -->
+<script src="/js/canvas.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
