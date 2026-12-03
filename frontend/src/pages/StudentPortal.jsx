@@ -7,7 +7,7 @@ import {
   Send, Menu, X, Bot, GraduationCap, Zap, Target, ShieldCheck, Users,
   Star, ChevronRight, Plus, Circle, CheckCircle, Activity, Cpu,
   MessageCircle, Brain, TrendingDown, Lightbulb, BookMarked, Layers,
-  BarChart2, PieChart as PieIcon, Hash, Eye, Download, Filter,
+  BarChart2, PieChart as PieIcon, Hash, Eye, Download, Filter, Gamepad2,
 } from 'lucide-react';
 import {
   AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid,
@@ -16,6 +16,7 @@ import {
 import api, { getSocket } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import ThemeToggle from '../components/ThemeToggle';
+import NexusGames from '../components/NexusGames';
 
 /* ══════════════════════════════════════
    STATUS META
@@ -461,7 +462,6 @@ export default function StudentPortal() {
   const [bio, setBio] = useState('');
   const [avatarUrl, setAvatarUrl] = useState('');
   const [newPassword, setNewPassword] = useState('');
-  const [skyTheme, setSkyTheme] = useState(false);
   const [saveMsg, setSaveMsg] = useState('');
 
   // Notes Upload & Question Bank Reference
@@ -689,6 +689,7 @@ export default function StudentPortal() {
     { id: 'results', label: 'My Results', icon: Award },
     { id: 'planner', label: 'Study Planner', icon: Calendar },
     { id: 'ai-hub', label: 'AI Learning Hub', icon: Sparkles },
+    { id: 'nexus-games', label: 'Nexus Games', icon: Gamepad2 },
     { id: 'analytics', label: 'Analytics', icon: BarChart3 },
     { id: 'achievements', label: 'Achievements', icon: Trophy },
     { id: 'notifications', label: 'Notifications', icon: Bell, badge: unreadCount },
@@ -1731,6 +1732,7 @@ export default function StudentPortal() {
       case 'results': return ResultsTab();
       case 'planner': return PlannerTab();
       case 'ai-hub': return AiHubTab();
+      case 'nexus-games': return <NexusGames />;
       case 'analytics': return AnalyticsTab();
       case 'achievements': return AchievementsTab();
       case 'notifications': return NotificationsTab();
@@ -1743,7 +1745,7 @@ export default function StudentPortal() {
      FULL LAYOUT
   ══════════════════════════════════════ */
   return (
-    <div className={`min-h-screen relative overflow-x-hidden flex transition-colors ${skyTheme ? 'bg-gradient-to-br from-sky-100 via-blue-50 to-indigo-100 text-slate-900' : 'cosmic-bg text-[#F0F4FF]'}`}>
+    <div className="min-h-screen relative overflow-x-hidden flex transition-colors cosmic-bg text-[#F0F4FF]">
       {/* Ambient Background Orbs */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden z-0">
         <div className="absolute -top-40 -left-32 w-[500px] h-[500px] rounded-full animate-wave-orb"
@@ -1857,11 +1859,6 @@ export default function StudentPortal() {
           </button>
 
           <div className="ml-auto flex items-center gap-2">
-            {/* Light Sky / Dark Toggle */}
-            <button type="button" onClick={() => setSkyTheme((v) => !v)}
-              className="px-3 py-1.5 rounded-full text-[11px] font-semibold border border-white/15 bg-white/5 hover:bg-white/10 text-[#67E8F9] transition-colors">
-              {skyTheme ? '🌙 Dark' : '☀️ Light Sky'}
-            </button>
             {/* Live pill */}
             <div className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold text-emerald-400"
               style={{ background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.25)' }}>
